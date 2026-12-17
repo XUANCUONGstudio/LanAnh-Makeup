@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAN ANH MAKEUP — Bảng Giá Dịch Vụ</title>
+  <meta name="description" content="Bảng giá dịch vụ Makeup Cô Dâu, Makeup Cá Nhân và Đào tạo học viên tại Lan Anh Makeup — Gốc Đề, Tam Hồng, Phú Thọ. Free đi lại dưới 5km." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Be Vietnam Pro / Montserrat (Clean Vietnamese Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       Default: Obsidian Black Luxury (Exact match to reference)
+       Alternate: Warm Ivory & Espresso (Previous brand theme)
+       ========================================================================== */
+    :root {
+      --page-bg: #050505;
+      --poster-bg: #080808;
+      --poster-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #F5F5F2;
+      --text-secondary: #D4D4CE;
+      --text-muted: #A8A8A2;
+      --hairline: rgba(255, 255, 255, 0.28);
+      --hairline-soft: rgba(255, 255, 255, 0.16);
+      --bar-accent: rgba(255, 255, 255, 0.85);
+      --hover-bg: rgba(255, 255, 255, 0.05);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-border: rgba(255, 255, 255, 0.25);
+      --pill-hover-bg: #F5F5F2;
+      --pill-hover-text: #080808;
+      --toolbar-bg: rgba(20, 20, 20, 0.85);
+      --toolbar-border: rgba(255, 255, 255, 0.14);
+    }
+
+    body[data-theme="ivory"] {
+      --page-bg: #EFE7DC;
+      --poster-bg: #FAF6F1;
+      --poster-border: rgba(169, 130, 73, 0.25);
+      --text-primary: #2C1E18;
+      --text-secondary: #4A382F;
+      --text-muted: #786254;
+      --hairline: rgba(169, 130, 73, 0.42);
+      --hairline-soft: rgba(169, 130, 73, 0.22);
+      --bar-accent: #9C7038;
+      --hover-bg: rgba(169, 130, 73, 0.08);
+      --pill-bg: rgba(169, 130, 73, 0.12);
+      --pill-border: rgba(169, 130, 73, 0.45);
+      --pill-hover-bg: #2C1E18;
+      --pill-hover-text: #FAF6F1;
+      --toolbar-bg: rgba(250, 246, 241, 0.9);
+      --toolbar-border: rgba(169, 130, 73, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-tracked {
+      font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Poster Surface */
+    .poster-card {
+      background-color: var(--poster-bg);
+      border: 1px solid var(--poster-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Hairline Dividers */
+    .hairline {
+      background-color: var(--hairline);
+    }
+
+    .hairline-soft {
+      background-color: var(--hairline-soft);
+    }
+
+    /* Vertical Bar Marker matching reference */
+    .v-bar {
+      display: inline-block;
+      width: 1.5px;
+      background-color: var(--bar-accent);
+      flex-shrink: 0;
+    }
+
+    /* Interactive Service Row */
+    .service-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.48rem 0.65rem;
+      margin: 0 -0.65rem;
+      border-radius: 0.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .service-row:hover,
+    .service-row:focus-visible {
+      background-color: var(--hover-bg);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .service-price {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text-primary);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* Interactive Contact Links */
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .contact-link .hover-arrow {
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      font-size: 0.72rem;
+    }
+
+    .contact-link:hover .hover-arrow,
+    .contact-link:focus-visible .hover-arrow {
+      opacity: 0.85;
+      transform: translateX(0);
+    }
+
+    /* Zalo Pill Badge */
+    .zalo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .zalo-pill:hover,
+    .zalo-pill:focus-visible {
+      background-color: var(--pill-hover-bg);
+      color: var(--pill-hover-text);
+      border-color: var(--pill-hover-bg);
+      outline: none;
+    }
+
+    /* Floating Utility Bar */
+    .utility-bar {
+      background-color: var(--toolbar-bg);
+      border: 1px solid var(--toolbar-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Print / Save PDF Preservation (Keeps exact dark/light colors & clickable links) */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background-color: var(--poster-bg) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .poster-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .poster-card {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        padding: 2.2rem 2.8rem !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="obsidian">
+
+  <!-- ========================================================================
+       FLOATING UTILITY BAR (Hidden when printing / exporting PDF)
+       ======================================================================== -->
+  <div class="no-print sticky top-3 z-40 flex justify-center px-3 pt-3">
+    <div class="utility-bar inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3 py-1.5 shadow-lg">
+      <!-- Theme Switcher -->
+      <div class="inline-flex items-center rounded-full p-0.5" style="background: var(--hover-bg);" role="group" aria-label="Chọn giao diện màu sắc">
+        <button
+          id="btnThemeObsidian"
+          type="button"
+          onclick="setTheme('obsidian')"
+          class="px-3 py-1.5 rounded-full text-xs font-medium transition-all"
+          style="background: #F5F5F2; color: #080808;"
+        >
+          Đen Tuyền
+        </button>
+        <button
+          id="btnThemeIvory"
+          type="button"
+          onclick="setTheme('ivory')"
+          class="px-3 py-1.5 rounded-full text-xs font-medium transition-all"
+          style="color: var(--text-muted);"
+        >
+          Kem Ngà
+        </button>
+      </div>
+
+      <span class="h-4 w-px hairline-soft hidden sm:inline-block" aria-hidden="true"></span>
+
+      <!-- Export PDF with Active Clickable Links -->
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-opacity hover:opacity-85"
+        style="color: var(--text-primary);"
+        title="Lưu thành file PDF vẫn bấm được toàn bộ link liên hệ"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Lưu PDF (giữ link bấm)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN POSTER CONTAINER
+       ======================================================================== -->
+  <main class="poster-wrapper min-h-screen flex flex-col items-center justify-center px-3 py-6 sm:px-6 sm:py-10">
+    <article class="poster-card w-full max-w-[580px] rounded-2xl sm:rounded-3xl px-6 py-10 sm:px-12 sm:py-14 shadow-2xl">
+
+      <!-- 1. BRAND HEADER (Clickable -> Facebook) -->
+      <header class="text-center">
+        <a
+          href="https://www.facebook.com/share/1KuBe7gfSd/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-block focus:outline-none"
+          title="Mở trang Facebook Lan Anh"
+        >
+          <h1 class="font-editorial text-[46px] sm:text-[62px] leading-[0.95] font-semibold tracking-[0.06em] uppercase transition-opacity duration-200 group-hover:opacity-85" style="color: var(--text-primary);">
+            LAN ANH
+          </h1>
+          <p class="font-tracked text-sm sm:text-base font-light tracking-[0.58em] uppercase mt-2 pl-[0.58em] transition-opacity duration-200 group-hover:opacity-85" style="color: var(--text-primary);">
+            MAKEUP
+          </p>
+        </a>
+
+        <!-- Centered Hairline Rule -->
+        <div class="w-56 sm:w-72 h-px hairline mx-auto mt-3.5 mb-3"></div>
+
+        <!-- Wide-Tracked Tagline -->
+        <p class="font-tracked text-[9px] sm:text-[10px] tracking-[0.34em] uppercase pl-[0.34em]" style="color: var(--text-muted);">
+          MAKEUP STORE <span class="mx-2 opacity-70">&bull;</span> BRIDAL
+        </p>
+
+        <!-- Main Document Title -->
+        <h2 class="font-tracked text-[20px] sm:text-[25px] font-normal tracking-[0.26em] uppercase pl-[0.26em] mt-7 sm:mt-8" style="color: var(--text-primary);">
+          BẢNG GIÁ DỊCH VỤ
+        </h2>
+      </header>
+
+      <!-- 2. PRICE SECTIONS -->
+      <div class="mt-9 sm:mt-11 space-y-8">
+
+        <!-- SECTION 1: MAKEUP CÔ DÂU -->
+        <section aria-labelledby="sec-bridal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="v-bar h-4" aria-hidden="true"></span>
+            <h3 id="sec-bridal" class="font-tracked text-xs sm:text-[13px] font-normal tracking-[0.24em] uppercase shrink-0" style="color: var(--text-primary);">
+              MAKEUP CÔ DÂU
+            </h3>
+            <span class="h-px hairline flex-1" aria-hidden="true"></span>
+          </div>
+
+          <div class="pl-4 sm:pl-5 space-y-1 text-[13.5px] sm:text-[14.5px] font-light">
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Lễ dạm ngõ">
+              <span>Lễ dạm ngõ</span>
+              <span class="service-price">500.000 &ndash; 800.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Lễ cưới hỏi chính">
+              <span>Lễ cưới hỏi chính</span>
+              <span class="service-price">1.200.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Tiệc chiều">
+              <span>Tiệc chiều</span>
+              <span class="service-price">1.000.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Bà sui">
+              <span>Bà sui</span>
+              <span class="service-price">500.000</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 2: MAKEUP CÁ NHÂN -->
+        <section aria-labelledby="sec-personal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="v-bar h-4" aria-hidden="true"></span>
+            <h3 id="sec-personal" class="font-tracked text-xs sm:text-[13px] font-normal tracking-[0.24em] uppercase shrink-0" style="color: var(--text-primary);">
+              MAKEUP CÁ NHÂN
+            </h3>
+            <span class="h-px hairline flex-1" aria-hidden="true"></span>
+          </div>
+
+          <div class="pl-4 sm:pl-5 space-y-1 text-[13.5px] sm:text-[14.5px] font-light">
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Makeup tiệc, sinh nhật">
+              <span>Makeup tiệc, sinh nhật</span>
+              <span class="service-price">300.000 &ndash; 350.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Makeup chủ tiệc">
+              <span>Makeup chủ tiệc</span>
+              <span class="service-price">500.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Makeup kỷ yếu">
+              <span>Makeup kỷ yếu</span>
+              <span class="service-price">400.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Kỷ yếu VIP theo yêu cầu">
+              <span>Kỷ yếu VIP theo yêu cầu</span>
+              <span class="service-price">600.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Makeup người nhà">
+              <span>Makeup người nhà</span>
+              <span class="service-price">100.000 &ndash; 250.000</span>
+            </a>
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đặt lịch Makeup văn nghệ">
+              <span>Makeup văn nghệ</span>
+              <span class="service-price">150.000 &ndash; 250.000</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 3: ĐÀO TẠO HỌC VIÊN -->
+        <section aria-labelledby="sec-academy">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="v-bar h-4" aria-hidden="true"></span>
+            <h3 id="sec-academy" class="font-tracked text-xs sm:text-[13px] font-normal tracking-[0.24em] uppercase shrink-0" style="color: var(--text-primary);">
+              ĐÀO TẠO HỌC VIÊN
+            </h3>
+            <span class="h-px hairline flex-1" aria-hidden="true"></span>
+          </div>
+
+          <div class="pl-4 sm:pl-5 space-y-1 text-[13.5px] sm:text-[14.5px] font-light">
+            <a href="https://zalo.me/0989302780" target="_blank" rel="noopener noreferrer" class="service-row" title="Nhắn Zalo đăng ký khoá Đào tạo học viên makeup cá nhân">
+              <span>Đào tạo học viên makeup cá nhân</span>
+              <span class="service-price">2.000.000 / 5 buổi</span>
+            </a>
+
+            <!-- 4 quyền lợi chi tiết của khoá học -->
+            <ul class="pt-1.5 pl-3 sm:pl-4 space-y-1.5 text-[12.5px] sm:text-[13px] font-light" style="color: var(--text-muted);">
+              <li class="flex items-center gap-2.5">
+                <span class="v-bar h-3 opacity-60" aria-hidden="true"></span>
+                <span>Dạy 1:1</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="v-bar h-3 opacity-60" aria-hidden="true"></span>
+                <span>Thời gian học linh hoạt</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="v-bar h-3 opacity-60" aria-hidden="true"></span>
+                <span>Hỗ trợ mỹ phẩm trong quá trình học</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="v-bar h-3 opacity-60" aria-hidden="true"></span>
+                <span>Mỗi buổi học từ 2 &ndash; 3h</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. NOTES SECTION (GHI CHÚ) -->
+        <section aria-labelledby="sec-notes">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="v-bar h-4" aria-hidden="true"></span>
+            <h3 id="sec-notes" class="font-tracked text-xs sm:text-[13px] font-normal tracking-[0.24em] uppercase shrink-0" style="color: var(--text-primary);">
+              GHI CHÚ
+            </h3>
+            <span class="h-px hairline flex-1" aria-hidden="true"></span>
+          </div>
+
+          <ul class="pl-4 sm:pl-5 space-y-2.5 text-[12.5px] sm:text-[13.5px] font-light leading-relaxed" style="color: var(--text-secondary);">
+            <li class="flex items-start gap-3">
+              <span class="v-bar h-3.5 mt-1" aria-hidden="true"></span>
+              <span>
+                Giá trên đã bao gồm phí makeup và làm tóc tại cửa hàng
+                (<a href="https://maps.app.goo.gl/71RdMLzDiHUp21kA9" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-current/40 hover:decoration-current transition-colors" style="color: var(--text-primary);" title="Mở chỉ đường Google Maps">Gốc Đề, Tam Hồng, Phú Thọ &#8599;</a>)
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="v-bar h-3.5 mt-1" aria-hidden="true"></span>
+              <span>Free đi lại dưới 5km</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="v-bar h-3.5 mt-1" aria-hidden="true"></span>
+              <span>Khách hàng có yêu cầu makeup tại nhà ngoài 5km sẽ phát sinh phí đi lại tùy vào khoảng cách xa gần</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- 4. CLICKABLE CONTACT FOOTER -->
+      <footer class="mt-9 pt-6 border-t" style="border-color: var(--hairline);">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-y-4 sm:gap-y-0 items-center text-[12.5px] sm:text-[13px] font-light">
+
+          <!-- Left Column: Phone/Zalo + Address -->
+          <div class="sm:col-span-7 space-y-3 sm:pr-5">
+            <!-- Phone & Zalo Row -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="tel:0989302780"
+                class="contact-link"
+                title="Gọi điện trực tiếp 0989 302 780"
+              >
+                <!-- Circular Outline Phone SVG -->
+                <span class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0" style="border-color: var(--hairline);">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                  </svg>
+                </span>
+                <span class="tracking-wide font-normal" style="font-variant-numeric: tabular-nums;">0989 302 780</span>
+              </a>
+
+              <a
+                href="https://zalo.me/0989302780"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="zalo-pill"
+                title="Nhắn tin Zalo 0989 302 780"
+              >
+                <span>Zalo</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- Address Row -->
+            <div>
+              <a
+                href="https://maps.app.goo.gl/71RdMLzDiHUp21kA9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                title="Mở bản đồ Google Maps: Gốc Đề, Tam Hồng, Phú Thọ"
+              >
+                <!-- Location Pin SVG -->
+                <span class="w-6 h-6 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                  </svg>
+                </span>
+                <span>Gốc Đề, Tam Hồng, Phú Thọ</span>
+                <span class="hover-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Facebook + TikTok (with left vertical divider on sm+) -->
+          <div class="sm:col-span-5 space-y-3 sm:pl-5 sm:border-l pt-3 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--hairline);">
+            <!-- Facebook Row -->
+            <div>
+              <a
+                href="https://www.facebook.com/share/1KuBe7gfSd/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                title="Mở Facebook Lan Anh"
+              >
+                <!-- Facebook 'f' SVG -->
+                <span class="w-6 h-6 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                  </svg>
+                </span>
+                <span>Lan Anh</span>
+                <span class="hover-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- TikTok Row -->
+            <div>
+              <a
+                href="https://www.tiktok.com/@lananhmakeup08"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                title="Mở TikTok @lananhmakeup08"
+              >
+                <!-- TikTok SVG -->
+                <span class="w-6 h-6 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.9a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.76 1.5V6.87a4.82 4.82 0 0 1-1-.18z"/>
+                  </svg>
+                </span>
+                <span>lananhmakeup08</span>
+                <span class="hover-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+    </article>
+
+    <!-- Subtle Hint Bar (Hidden in Print) -->
+    <p class="no-print mt-4 text-center text-[11px] sm:text-xs font-light max-w-[540px] px-4" style="color: var(--text-muted);">
+      Chạm vào tên thương hiệu, SĐT/Zalo, địa chỉ, Facebook hoặc TikTok để mở liên kết trực tiếp.
+    </p>
+  </main>
+
+  <!-- ========================================================================
+       THEME SWITCHER SCRIPT
+       ======================================================================== -->
+  <script>
+    /**
+     * Switches between the default Obsidian Black theme (matching the reference)
+     * and the Warm Ivory theme, updating button active states accordingly.
+     * @param {'obsidian' | 'ivory'} theme
+     */
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      const btnObsidian = document.getElementById('btnThemeObsidian');
+      const btnIvory = document.getElementById('btnThemeIvory');
+
+      if (theme === 'obsidian') {
+        btnObsidian.style.background = '#F5F5F2';
+        btnObsidian.style.color = '#080808';
+        btnIvory.style.background = 'transparent';
+        btnIvory.style.color = 'var(--text-muted)';
+      } else {
+        btnIvory.style.background = '#2C1E18';
+        btnIvory.style.color = '#FAF6F1';
+        btnObsidian.style.background = 'transparent';
+        btnObsidian.style.color = 'var(--text-muted)';
+      }
+    }
+  </script>
+</body>
+</html>
